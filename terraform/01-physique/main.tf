@@ -11,9 +11,9 @@ locals {
   ssh_pubkey = trimspace(file("~/.ssh/id_ed25519.pub"))
 
   vms = {
-    pve1 = { vm_id = 101, ip = "10.10.20.11/24", cores = 4, memory = 8192 }
-    pve2 = { vm_id = 102, ip = "10.10.20.12/24", cores = 4, memory = 8192 }
-    pve3 = { vm_id = 103, ip = "10.10.20.13/24", cores = 4, memory = 8192 }
+    pve1 = { vm_id = 111, ip = "172.1.20.11/24", cores = 2, memory = 4096 }
+    pve2 = { vm_id = 112, ip = "172.1.20.12/24", cores = 2, memory = 4096 }
+    pve3 = { vm_id = 113, ip = "172.1.20.13/24", cores = 2, memory = 4096 }
   }
 }
 
@@ -27,8 +27,8 @@ module "vm" {
   datastore     = var.vm_storage
   image_file_id = proxmox_virtual_environment_download_file.debian13.id
   ip_cidr       = each.value.ip
-  gateway       = "10.10.20.1"
-  networks      = [{ bridge = "vmbr1", vlan_id = 20 }]
+  gateway       = "172.1.250.254"
+  networks      = [{ bridge = "vmbr0", vlan_id = 20 }]
   ssh_pubkey    = local.ssh_pubkey
   cores         = each.value.cores
   memory        = each.value.memory

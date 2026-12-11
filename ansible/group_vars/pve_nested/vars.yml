@@ -1,0 +1,6 @@
+pve_domain: ap.lan
+pve_gateway: 172.1.20.254
+pve_dns: 172.1.30.253
+ pve_uplink: ens18          # à vérifier avec : ansible pve_nested -m command -a "ip -br a"
+pve_cluster_name: ap-cluster
+pve_root_password: "{{ vault_pve_root_password }}"

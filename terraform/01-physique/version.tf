@@ -19,8 +19,8 @@ provider "proxmox" {
 
 
     node {
-      name = var.pve_node
-      address = "192.168.2.9"
-   }
+      name    = var.pve_node
+      address = "100.86.115.87"
+    }
   }
 }
