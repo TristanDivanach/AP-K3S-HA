@@ -11,9 +11,9 @@ locals {
   ssh_pubkey = trimspace(file("~/.ssh/id_ed25519.pub"))
 
   vms = {
-    pve1 = { vm_id = 111, ip = "172.1.20.11/24", cores = 2, memory = 4096 }
-    pve2 = { vm_id = 112, ip = "172.1.20.12/24", cores = 2, memory = 4096 }
-    pve3 = { vm_id = 113, ip = "172.1.20.13/24", cores = 2, memory = 4096 }
+    pve1 = { vm_id = 211, ip = "172.1.20.11/24", cores = 2, memory = 4096 }
+    pve2 = { vm_id = 212, ip = "172.1.20.12/24", cores = 2, memory = 4096 }
+    pve3 = { vm_id = 213, ip = "172.1.20.13/24", cores = 2, memory = 4096 }
   }
 }
 
