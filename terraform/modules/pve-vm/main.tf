@@ -3,15 +3,16 @@ resource "proxmox_virtual_environment_vm" "this" {
   node_name = var.node_name
   vm_id     = var.vm_id
   tags      = var.tags
-
+  memory {
+    dedicated = var.memory.dedicated
+    floating  = var.memory.floating
+  }
   agent { enabled = var.agent }
 
   cpu {
     cores = var.cores
     type  = "host"   # indispensable pour la virtualisation imbriquée
   }
-
-  memory { dedicated = var.memory }
 
   disk {
     datastore_id = var.datastore
@@ -20,15 +21,6 @@ resource "proxmox_virtual_environment_vm" "this" {
     size         = var.disk_size
   }
 
-  dynamic "disk" {
-    for_each = var.extra_disks
-    content {
-      datastore_id = var.datastore
-      interface    = "virtio${disk.key + 1}"
-      size         = disk.value
-      file_format  = "raw"
-    }
-  }
 
   dynamic "network_device" {
     for_each = var.networks
@@ -49,7 +41,8 @@ resource "proxmox_virtual_environment_vm" "this" {
       }
     }
     user_account {
-      username = "admin"
+      username = var.username
+      password = var.password
       keys     = [var.ssh_pubkey]
     }
   }

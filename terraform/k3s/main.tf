@@ -11,9 +11,9 @@ locals {
   ssh_pubkey = trimspace(file("~/.ssh/id_ed25519.pub"))
 
   vms = {
-    pve1 = { vm_id = 211, ip = "172.1.20.11/24", cores = 2, memory = 4096 }
-    pve2 = { vm_id = 212, ip = "172.1.20.12/24", cores = 2, memory = 4096 }
-    pve3 = { vm_id = 213, ip = "172.1.20.13/24", cores = 2, memory = 4096 }
+    k3s-1 = { vm_id = 211, ip = "172.1.20.11/24" }
+    k3s-2 = { vm_id = 212, ip = "172.1.20.12/24" }
+    k3s-3 = { vm_id = 213, ip = "172.1.20.13/24" }
   }
 }
 
@@ -27,14 +27,14 @@ module "vm" {
   datastore     = var.vm_storage
   image_file_id = proxmox_virtual_environment_download_file.debian13.id
   ip_cidr       = each.value.ip
-  gateway       = "172.1.250.254"
+  gateway       = "172.1.20.254"
   networks      = [{ bridge = "vmbr0", vlan_id = 20 }]
   ssh_pubkey    = local.ssh_pubkey
-  cores         = each.value.cores
-  memory        = each.value.memory
-  disk_size     = 20
-  extra_disks   = [50] # disque dédié au pool ZFS de chaque nœud nested
-  tags          = ["ap", "pve-nested"]
+  cores         = 2
+  memory        = { dedicated = 3584, floating = 2048 }
+  disk_size     = 30
+  tags          = ["ap-sys", "k3s"]
+  password      = var.vm_password
 }
 
 output "vm_ips" {

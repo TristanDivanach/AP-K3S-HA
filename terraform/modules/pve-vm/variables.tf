@@ -7,26 +7,24 @@ variable "ip_cidr"       { type = string }
 variable "gateway"       { type = string }
 variable "ssh_pubkey"    { type = string }
 
-variable "cores" {
-  type    = number
-  default = 2
-}
+
 
 variable "memory" {
-  type    = number
-  default = 2048
+    type = object({
+    dedicated = number
+    floating  = optional(number, 0)
+  })
+}
+
+variable "cores" {
+  type	  = number
 }
 
 variable "disk_size" {
   type    = number
-  default = 20
+  default = 30
 }
 
-variable "extra_disks" {
-  description = "Tailles (Go) des disques supplémentaires"
-  type        = list(number)
-  default     = []
-}
 
 variable "networks" {
   description = "Cartes réseau, dans l'ordre (la première reçoit l'IP cloud-init)"
@@ -45,4 +43,16 @@ variable "agent" {
 variable "tags" {
   type    = list(string)
   default = []
+}
+
+
+variable "username" {
+  type    = string
+  default = "admin"
+}
+
+
+variable "password" {
+  type      = string
+  sensitive = true
 }

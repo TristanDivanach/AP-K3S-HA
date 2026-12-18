@@ -20,3 +20,8 @@ variable "vm_storage" {
 variable "ssh_pubkey" {
   type = string
 }
+
+variable "vm_password" {
+  type      = string
+  sensitive = true
+} 
